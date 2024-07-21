@@ -6,6 +6,6 @@
    * 특히 Spring에서 제공이 되어야 한다.
 
 3. 모든 주요 운영체제를 제공 해야 한다.(ex: Linux, Mac, Window)
-   * Linux와 Mac Window가 주요 테스트 공간이기 때문입니다.
+   * Linux,Mac,Window가 주요 테스트 공간이기 때문입니다.
 
 4. 테스트할 시 참고할 많은 자료가 존재 해야 한다.
