@@ -1,3 +1,4 @@
+## STOMP와 RabbitMQ 설정에 대한 회고
 ### 1. docker-compose yml RabbitMQ 이미지 설정에 대한 지식 부족
 
 docker image를 생성할 때 처음 적용한 image는 rabbitmq:latest를 선언했었습니다. 
@@ -83,3 +84,18 @@ services:
 아래 사진과 같이 STOMP를 설정하게 된다면 61613 port가 연결되어야 함 management를 통해 확인할 수 있습니다.
 
 ![image](https://github.com/user-attachments/assets/b599e837-c0fc-40a3-b034-9f52b7814df0)
+
+
+## 마치며..
+
+SimpleBroker를 설정하여 채팅 테스트를 하는 것까지는 정말 어렵지 않게 진행을 해온 것 같은데 
+
+Message Queue를 추가하여 좀 더 보완된 시스템을 구축하는 과정에서 많은 시간이 투자가 되었습니다..
+
+실질적으로 많이 사랑받는 RabbitMQ라하여 쉽게 적용할 수 있을거라 생각했지만 알아야할 지식들이 필요한데
+
+그렇지 못한 상황에서 무작정 해보겠다고 덤빈것이... 어리석었다는 생각이 듭니다.
+
+이 과정 뿐만 아니라 Message Qeueu가 주는 여러 데이터 처리 방법들에 대한 고촬도 남아있습니다... 
+
+그래도 시행착오를 겪으면서 제 지식의 한 부분이 되지 않을까? 하는 희망을 가지면서 좀 더 MQ에 대해서 공부해보려고 합니다
