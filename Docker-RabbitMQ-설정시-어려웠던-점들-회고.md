@@ -1,4 +1,4 @@
-1. docker-compose yml RabbitMQ 이미지 설정에 대한 지식 부족
+### 1. docker-compose yml RabbitMQ 이미지 설정에 대한 지식 부족
 
 docker image를 생성할 때 처음 적용한 image는 rabbitmq:latest를 선언했었습니다. 
 
@@ -14,11 +14,6 @@ services:
   rabbitmq :
     image: rabbitmq:latest -> rabbitmq:3.11.10-management
     container_name: rabbitmq-chat
-
-    environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
-      RABBITMQ_PLUGINS: 'rabbitmq_management'
 </code></pre>
 
 만약 위 처럼 하지 않을 경우에는 직접 docker에 image를 선언하고 처리하는 것이 실수를 줄이는 방법 중 하나입니다.
@@ -27,7 +22,7 @@ services:
 $ docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-management
 </code></pre>
 
-2. RabbitMq 포트 설정에 대한 오해
+### 2. RabbitMq 포트 설정에 대한 오해
 
 PORT를 설정할 때 5672만을 열면 자동적으로 `rabbitmq management`도 같이 사용 가능할 거라고 생각했습니다.
 
@@ -55,3 +50,36 @@ services:
       - "5672:5672"
       - "15672:15672"
 </code></pre>
+
+
+### 3. STOMP 와 RabbitMQ와 통신 연결 설정 이슈
+
+STOMP 에서 제공하는 SimpleBroker가 아닌 외부 Message Broker를 설정하게 되면서 통신 이슈가 발생하였습니다.
+
+지속적으로 특정 포트 61613에 접근을 하지 못하는 이슈가 발생하였습니다. STOMP와 RabbitMQ간의 통신연결이 되지 않다 보니 제대로 채팅 시스템이 작동하지 않는 현상이 발생하였습니다.
+
+docker-compose 설정 시 rabbitmq:latest로 설정하였을 경우 `rabbitmq-plugins enable rabbitmq_web_stomp` 명령어를 설정해줘야 STOMP와 통신할 수 있다는 것을 알았습니다. 
+
+이 뿐만 아니라 port를 선언할 때 STOMP와 통신이 가능하도록 61613 또한 포트를 열어줘야 한다는 것에 주의해야합니다.
+
+그리고 rabbitmq:3.13-management로 선언하고 plugin으로 rabbitmq_management을 선언한다면 기본적으로 stomp에 대한 plugin이 설치되는 것을 알 수 있었습니다.
+
+<pre><code>
+version: "3.8"
+services:
+  rabbitmq :
+    image: rabbitmq:3.11.10-management
+    container_name: rabbitmq-chat
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+      - "61613:61613"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_PLUGINS: 'rabbitmq_management'
+</code></pre>
+
+아래 사진과 같이 STOMP를 설정하게 된다면 61613 port가 연결되어야 함 management를 통해 확인할 수 있습니다.
+
+![image](https://github.com/user-attachments/assets/b599e837-c0fc-40a3-b034-9f52b7814df0)
