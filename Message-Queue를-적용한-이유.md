@@ -24,3 +24,12 @@
 그렇기 때문에 조금 더 서버에 무리가 가지 않고 채팅 프로그램을 유지할 수 있는 방법으로 Message Queue를 적용한 시스템을 고안하고자 하였습니다.
 
 **왜 Kafka가 아닌 MQ를 선택하였는가??** 는 [Message Queue에 대한 이론 정리](https://github.com/rhkdgur/Chatting-Stomp-with-RabbitMQ-/wiki/Message-Queue%EC%97%90-%EB%8C%80%ED%95%9C-%EC%9D%B4%EB%A1%A0-%EC%A0%95%EB%A6%AC) 해당 링크를 참조해주시면 됩니다.
+
+
+## STOMP에서는 Message Broker를 적용한 프로세스를 제공
+
+![image](https://github.com/user-attachments/assets/ef9928a0-4983-4e4b-804c-f01e08667f36)
+
+(출처 : https://docs.spring.io/spring-framework/reference/web/websocket/stomp/message-flow.html)
+
+
